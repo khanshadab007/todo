@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Todo App-Home
+{% endblock title %}
+
+
+{% block content %}
+    
+
+    <div class="container col-md-8 my-3">
+        <h2>Add a Todo</h1>
+            <form action="{{ url_for('home') }}" method="POST">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title" name="title"
+                        placeholder="Add title for your todo here...">
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Desription</label>
+                    <textarea class="form-control" required id="desc" name="desc" rows="3"
+                        placeholder="Describe your todo..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+                <hr>
+            </form>
+    </div>
+    <div class="container my-3 col-md-10">
+        <h2>Your Todos</h1>
+            {% if todos|length == 0 %}
+                <p class="alert alert-warning">No todos found. Please add a todo.</p>
+            {% else %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">S.No.</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Date Created</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for todo in todos %}
+                    <tr>
+                        <th scope="row">{{loop.index}}</th>
+                        <td>{{todo.title}}</td>
+                        <td class="text-wrap max" style="max-width: 250px;">{{todo.desc}}</td>
+                        <td>{{ todo.date_created.strftime('%b %d, %Y %I:%M %p') }}</td>
+                        <td>
+                            <a href="/edit/{{ todo.sno }}" class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></a>
+                            <a href="/delete/{{ todo.sno }}" class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor%}
+                </tbody>
+            </table>
+            {% endif %}
+    </div>
+<script>
+  window.onload = function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+{% endblock content %}
