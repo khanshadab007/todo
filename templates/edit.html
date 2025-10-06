@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Todo App-Edit
+{% endblock title %}
+
+{% block content %}
+    
+    <div class="container col-md-8 my-3">
+        <h2>Edit your Todo</h1>
+            <form action="/edit/{{ todo.sno }}" method="POST">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title" name="title"
+                        placeholder="Add title for your todo here..." value="{{ todo.title }}">
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Desription</label>
+                    <textarea class="form-control" required id="desc" name="desc" rows="3"
+                        placeholder="Describe your todo...">{{ todo.desc }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Update</button>
+                <hr>
+            </form>
+    </div>
+{% endblock content %}
