@@ -1,23 +1,23 @@
 from flask import Flask, render_template, request,redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
-# from sqlalchemy import create_engine
-# from urllib.parse import quote_plus
-# import os
-# from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from urllib.parse import quote_plus
+import os
+from dotenv import load_dotenv
 
 
-# load_dotenv()
+load_dotenv()
 
-# DB_USER = os.getenv("MYSQL_USER")
-# DB_PASS = os.getenv("MYSQL_PASSWORD")
-# DB_HOST = os.getenv("MYSQL_HOST")
-# DB_NAME = os.getenv("MYSQL_DB")
+DB_USER = os.getenv("MYSQL_USER")
+DB_PASS = os.getenv("MYSQL_PASSWORD")
+DB_HOST = os.getenv("MYSQL_HOST")
+DB_NAME = os.getenv("MYSQL_DB")
 
-# DB_PASS_ESCAPED = quote_plus(DB_PASS)
+DB_PASS_ESCAPED = quote_plus(DB_PASS)
 
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///todo.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql://{DB_USER}:{DB_PASS_ESCAPED}@{DB_HOST}/{DB_NAME}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
