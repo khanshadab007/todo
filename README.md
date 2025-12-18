@@ -10,11 +10,11 @@ The Todo application is a simple and effective tool to manage tasks. It allows u
 
 ## Repository Structure
 
-- **`app.py`**: Main application file, likely the entry point of the application.
-- **`Procfile`**: Specifies process types for deployment (commonly used with platforms like Heroku).
+- **`app.py`**: Main application file, the entry point of the application.
+- **`Procfile`**: Specifies process types for deployment (used with platforms like Heroku).
 - **`requirements.txt`**: Lists all Python dependencies required for the application to function.
 - **`templates/`**: Contains HTML files for rendering the web pages.
-- **`instance/`**: Potentially a directory for configuration and instance-specific files (e.g., SQLite databases).
+- **`instance/`**: A directory for configuration and instance-specific files (SQLite database).
 
 ## Requirements
 
@@ -51,7 +51,7 @@ python app.py
 
 ## Deployment
 
-This repository includes a `Procfile`, indicating it is ready for deployment to platforms like Heroku. To deploy:
+To deploy:
 
 1. Create a Heroku app:
 
@@ -90,3 +90,4 @@ Contributions are welcome! If you have an amazing idea or improvement:
 ## License
 
 This repository is licensed under the MIT License.
+
